@@ -2,7 +2,7 @@
 
 [🇫🇷 Français](README.md)  ·  🇬🇧 English
 
-Personal lab built during my Master's in Cybersecurity, with a focus on **Identity and Access Management (IAM), governance and compliance**. Lab after lab, I build the complete security program of a fictional but realistic company, using open-source tools and recognized frameworks (NIST CSF 2.0, ISO/IEC 27001:2022, SOC 2, Quebec's Law 25).
+Personal lab built during my Master's in Cybersecurity. My program is generalist and covers every area of the field; I am especially interested in **Identity and Access Management (IAM), governance and compliance**, where I aim to specialize. Lab after lab, I build the complete security program of a fictional but realistic company, using open-source tools and recognized frameworks (NIST CSF 2.0, ISO/IEC 27001:2022, SOC 2, Quebec's Law 25).
 
 > **Nordel Conseil inc.** (fictional): a 45-employee Quebec SMB that publishes **PaieNord**, a cloud payroll application hosted on AWS (ca-central-1). It processes the payroll data of about 38,000 people for 620 clients, including Banque Boréale, which is subject to OSFI Guideline B-10. All data in this repository is fictional.
 
@@ -116,5 +116,5 @@ homelab-cyber/
 
 ## Author
 
-**Rick Lionel ONANA** · Master's student in Cybersecurity (Quebec, Canada) · Focus: IAM, governance and compliance
+**Rick Lionel ONANA** · Master's student in Cybersecurity (Quebec, Canada) · Strong interest in IAM, governance and compliance
 [LinkedIn](https://www.linkedin.com/in/rlo/)

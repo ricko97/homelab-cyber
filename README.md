@@ -2,7 +2,7 @@
 
 🇫🇷 Français  ·  [🇬🇧 English](README.en.md)
 
-Laboratoire personnel construit pendant ma maîtrise en cybersécurité, avec une orientation **gestion des identités et des accès (IAM), gouvernance et conformité**. J'y bâtis, labo après labo, le programme de sécurité complet d'une entreprise fictive mais réaliste, avec des outils libres et des cadres reconnus (NIST CSF 2.0, ISO/IEC 27001:2022, SOC 2, Loi 25).
+Laboratoire personnel construit pendant ma maîtrise en cybersécurité. Ma formation est généraliste et couvre tous les domaines ; je m'intéresse tout particulièrement à la **gestion des identités et des accès (IAM), à la gouvernance et à la conformité**, vers lesquelles j'aspire à me spécialiser. J'y bâtis, labo après labo, le programme de sécurité complet d'une entreprise fictive mais réaliste, avec des outils libres et des cadres reconnus (NIST CSF 2.0, ISO/IEC 27001:2022, SOC 2, Loi 25).
 
 > **Nordel Conseil inc.** (fictive) : PME québécoise de 45 employés qui édite **PaieNord**, un logiciel de paie infonuagique hébergé sur AWS (région ca-central-1). Elle traite les données de paie d'environ 38 000 personnes pour 620 clients, dont la Banque Boréale, soumise à la ligne directrice B-10 du BSIF. Toutes les données de ce dépôt sont fictives.
 
@@ -118,5 +118,5 @@ homelab-cyber/
 
 ## Auteur
 
-**Rick Lionel ONANA** · Étudiant à la maîtrise en cybersécurité (Québec, Canada) · Orientation IAM, gouvernance et conformité
+**Rick Lionel ONANA** · Étudiant à la maîtrise en cybersécurité (Québec, Canada) · Intérêt marqué pour l'IAM, la gouvernance et la conformité
 [LinkedIn](https://www.linkedin.com/in/rlo/)
