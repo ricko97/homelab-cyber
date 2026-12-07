@@ -1,0 +1,39 @@
+# --- Machines virtuelles et images (trop lourdes, et sans intérêt dans un dépôt)
+*.vmdk
+*.vmx
+*.vmxf
+*.vmsd
+*.vmsn
+*.vmss
+*.nvram
+*.vmem
+*.iso
+*.iso.bz2
+*.ova
+*.ovf
+*.img
+
+# --- Secrets : ne jamais publier
+*.key
+*.pem
+*.p12
+*.pfx
+*.kdbx
+id_rsa*
+id_ed25519
+id_ecdsa
+*.env
+.env*
+secrets/
+# Configuration complète d'OPNsense : contient des hachages de mots de passe et des clés
+config*.xml
+configs/opnsense/*.xml
+
+# --- Fichiers de travail et systèmes
+~$*
+*.tmp
+*.bak
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
