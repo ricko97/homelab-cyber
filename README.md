@@ -62,7 +62,7 @@ Trois zones de confiance séparées par un pare-feu OPNsense, en refus par défa
 - Un blocage légitime corrigé par une **exception précise** plutôt qu'en élargissant une règle, ce qui aurait permis à un serveur compromis de cartographier le réseau.
 - Une règle NTP en TCP au lieu d'UDP, repérée en relisant mes captures : le serveur ne synchronisait pas son heure, ce qui aurait faussé l'horodatage des journaux.
 
-→ [Dossier de preuves : 10 captures commentées](preuves/lab-00/README.md)
+→ [Dossier de preuves : 11 captures commentées](preuves/lab-00/README.md)
 
 → [Constats et corrections](docs/lab-00/constats-et-corrections.md)
 

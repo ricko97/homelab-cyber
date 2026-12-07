@@ -62,7 +62,7 @@ Three trust zones separated by an OPNsense firewall, default deny. Details and d
 - A legitimate block fixed with a **narrow exception** instead of broadening an existing rule, which would have let a compromised server map the internal network.
 - An NTP rule set to TCP instead of UDP, caught while reviewing my screenshots: the server was not syncing its clock, which would have skewed log timestamps.
 
-→ [Evidence: 10 annotated screenshots](preuves/lab-00/README.md) (in French)
+→ [Evidence: 11 annotated screenshots](preuves/lab-00/README.md) (in French)
 
 → [Findings and fixes](docs/lab-00/constats-et-corrections.md) (in French)
 

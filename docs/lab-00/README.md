@@ -76,5 +76,5 @@ Je refuse la demande telle quelle, mais je propose un processus : une demande é
 | Schéma d'architecture réseau (draw.io, PDF et PNG) | [`schemas/`](../../schemas/) |
 | Inventaire des actifs | `Inventaire-des-actifs.xlsx` (hors du dépôt) et [architecture](../architecture.md) |
 | Matrice des flux | [`matrice-des-flux.md`](matrice-des-flux.md) et `Matrice-des-flux.xlsx` |
-| Dossier de preuves (10 captures commentées) | [`preuves/lab-00/`](../../preuves/lab-00/README.md) |
+| Dossier de preuves (11 captures commentées) | [`preuves/lab-00/`](../../preuves/lab-00/README.md) |
 | Ce compte rendu | Ce fichier |

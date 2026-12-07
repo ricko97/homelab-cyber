@@ -14,6 +14,7 @@ Captures prises le **7 décembre 2026**. Elles montrent que la politique de filt
 | 8 | [Règles de l'interface SERVEURS](#8-règles-de-linterface-serveurs) | Configuration | ✅ constat C-03 corrigé depuis |
 | 9 | [Règles de l'interface LABO](#9-règles-de-linterface-labo) | Configuration | ✅ (une remarque) |
 | 10 | [Synchronisation de l'heure du serveur](#10-synchronisation-de-lheure-du-serveur-t7) | T7, correction de C-03 | ✅ |
+| 11 | [Règles SERVEURS après correction de C-03](#11-règles-serveurs-après-correction-de-c-03) | Configuration | ✅ |
 
 ---
 
@@ -74,7 +75,7 @@ L1 à L5, avec L2b, **dans l'ordre de la matrice des flux** : les autorisations 
 
 S1, S1b, S2 (blocage), S3 (`PORTS_WEB`), S4 et S5, dans l'ordre.
 
-**Constat C-03 :** sur cette capture, la règle **S4** (synchronisation de l'heure) utilise le protocole **TCP**, alors que NTP fonctionne en **UDP** (port 123). Elle a été corrigée depuis : voir la [preuve 10](#10-synchronisation-de-lheure-du-serveur-t7) et [constats et corrections](../../docs/lab-00/constats-et-corrections.md).
+**Constat C-03 :** sur cette capture, la règle **S4** (synchronisation de l'heure) utilise le protocole **TCP**, alors que NTP fonctionne en **UDP** (port 123). Elle a été corrigée depuis : voir les preuves [10](#10-synchronisation-de-lheure-du-serveur-t7) et [11](#11-règles-serveurs-après-correction-de-c-03) et [constats et corrections](../../docs/lab-00/constats-et-corrections.md).
 
 ## 9. Règles de l'interface LABO
 
@@ -89,6 +90,12 @@ B1, B1b, B2 (blocage) et B3, dans l'ordre. **Remarque :** la description de B1 i
 Après correction de la règle **S4** (NTP en UDP) :
 - **`System clock synchronized: yes`** et **`NTP service: active`** : l'horloge du serveur est recalée sur un serveur de temps par Internet. Le constat **C-03** est corrigé.
 - **`Time zone: America/Toronto (EST, -0500)`** : le serveur est désormais à l'heure de l'Est, comme le pare-feu (observation **O-01**). L'heure universelle reste visible (`Universal time`), et l'horloge matérielle reste en UTC (`RTC in local TZ: no`), ce qui est la configuration recommandée.
+
+## 11. Règles SERVEURS après correction de C-03
+
+![Règles de l'interface SERVEURS après correction](LAB00-REGLES-SERVEURS-apres-C03.png)
+
+La règle **S4 - SERVEURS vers NTP** utilise désormais le protocole **UDP** sur le port `ntp` (123). Les autres règles sont inchangées et toujours dans l'ordre de la matrice des flux (S1, S1b, S2, S3, S4, S5). Avec la [preuve 10](#10-synchronisation-de-lheure-du-serveur-t7), elle montre la correction **et** son effet.
 
 ---
 

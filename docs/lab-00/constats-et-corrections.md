@@ -34,7 +34,7 @@ Les écarts ont été trouvés **en testant** la configuration (C-01, C-02) puis
 | Constat | La capture des règles SERVEURS ([preuve 8](../../preuves/lab-00/README.md#8-règles-de-linterface-serveurs)) montrait que **S4** autorisait le protocole **TCP** sur le port `ntp` (123). Or NTP fonctionne en **UDP**. |
 | Comment il a été trouvé | En relisant les captures d'écran préparées comme preuves, et non par un test : aucun des tests T0 à T6 ne vérifiait la synchronisation de l'heure. |
 | Impact | Les serveurs ne pouvaient pas synchroniser leur heure par Internet (le trafic UDP 123 tombait dans le refus par défaut, qui n'est pas journalisé). Une horloge qui dérive fausse l'horodatage des journaux, ce qui pose problème pour le SIEM (Lab 10) et pour l'investigation numérique (Lab 15). |
-| Correction | S4 modifiée : **Protocol : UDP**, port de destination `ntp` (123). |
+| Correction | S4 modifiée : **Protocol : UDP**, port de destination `ntp` (123) ([preuve 11](../../preuves/lab-00/README.md#11-règles-serveurs-après-correction-de-c-03)). |
 | Vérification | Sur srv-services, `timedatectl` affiche `System clock synchronized: yes` et `NTP service: active` ([preuve 10](../../preuves/lab-00/README.md#10-synchronisation-de-lheure-du-serveur-t7)). Le test **T7** a été ajouté à la liste des tests. |
 | Leçon | Relire ses propres preuves fait partie de la vérification. Et chaque règle de la matrice mérite un test, y compris celles qui paraissent secondaires. |
 
