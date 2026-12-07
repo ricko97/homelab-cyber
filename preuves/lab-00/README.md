@@ -15,6 +15,9 @@ Captures prises le **7 décembre 2026**. Elles montrent que la politique de filt
 | 9 | [Règles de l'interface LABO](#9-règles-de-linterface-labo) | Configuration | ✅ (une remarque) |
 | 10 | [Synchronisation de l'heure du serveur](#10-synchronisation-de-lheure-du-serveur-t7) | T7, correction de C-03 | ✅ |
 | 11 | [Règles SERVEURS après correction de C-03](#11-règles-serveurs-après-correction-de-c-03) | Configuration | ✅ |
+| 12 | [Serveur vers Internet](#12-serveur-vers-internet-t3) | T3 | ✅ |
+| 13 | [Règles LAN après l'observation O-02](#13-règles-lan-après-lobservation-o-02) | Configuration | ✅ (numéro L4 à ajouter) |
+| 14 | [Règles LABO après l'observation O-02](#14-règles-labo-après-lobservation-o-02) | Configuration | ✅ |
 
 ---
 
@@ -67,7 +70,7 @@ Les quatre interfaces et leurs adresses : **WAN** (em0, DHCP par le NAT de VMwar
 
 L1 à L5, avec L2b, **dans l'ordre de la matrice des flux** : les autorisations précises (L1, L2, L2b, L3), puis le blocage vers `RESEAUX_INTERNES` (croix rouge), puis l'accès à Internet (L5).
 
-**Remarque :** la description de la règle de blocage (« LAN vers Autres en Interne ») ne commence pas par son numéro **L4**, contrairement aux autres. Voir l'observation O-02.
+**Remarque :** la description de la règle de blocage (« LAN vers Autres en Interne ») ne commence pas par son numéro **L4**, contrairement aux autres. Voir l'observation O-02 et la [preuve 13](#13-règles-lan-après-lobservation-o-02).
 
 ## 8. Règles de l'interface SERVEURS
 
@@ -81,7 +84,7 @@ S1, S1b, S2 (blocage), S3 (`PORTS_WEB`), S4 et S5, dans l'ordre.
 
 ![Règles de l'interface LABO](LAB00-REGLES-LABO.png)
 
-B1, B1b, B2 (blocage) et B3, dans l'ordre. **Remarque :** la description de B1 indique « DDNS » au lieu de « DNS » (observation O-02).
+B1, B1b, B2 (blocage) et B3, dans l'ordre. **Remarque :** la description de B1 indique « DDNS » au lieu de « DNS » (observation O-02, corrigée depuis : [preuve 14](#14-règles-labo-après-lobservation-o-02)).
 
 ## 10. Synchronisation de l'heure du serveur (T7)
 
@@ -96,6 +99,24 @@ Après correction de la règle **S4** (NTP en UDP) :
 ![Règles de l'interface SERVEURS après correction](LAB00-REGLES-SERVEURS-apres-C03.png)
 
 La règle **S4 - SERVEURS vers NTP** utilise désormais le protocole **UDP** sur le port `ntp` (123). Les autres règles sont inchangées et toujours dans l'ordre de la matrice des flux (S1, S1b, S2, S3, S4, S5). Avec la [preuve 10](#10-synchronisation-de-lheure-du-serveur-t7), elle montre la correction **et** son effet.
+
+## 12. Serveur vers Internet (T3)
+
+![curl -I https://ubuntu.com depuis srv-services](LAB00-T3-serveur-vers-internet.png)
+
+Depuis `nordel-adm@srv-services`, `curl -I https://ubuntu.com` reçoit **`HTTP/2 200`** : le serveur atteint Internet en HTTPS, ce qu'autorise la règle **S3** (`PORTS_WEB`). La réponse prouve aussi que la résolution DNS fonctionne (règle S1). L'option `-I` ne demande que les en-têtes de la réponse. Les longues lignes au milieu sont la politique de sécurité du contenu (`content-security-policy`) du site d'Ubuntu, sans lien avec le test.
+
+## 13. Règles LAN après l'observation O-02
+
+![Règles de l'interface LAN après correction](LAB00-REGLES-LAN-apres-O02.png)
+
+La règle de blocage s'appelle désormais « LAN vers RESEAUX_INTERNES ». Elle décrit mieux ce qu'elle fait, mais il lui manque encore son numéro **L4** en tête (« L4 - LAN vers RESEAUX_INTERNES ») pour être reliée à la matrice des flux comme les autres règles.
+
+## 14. Règles LABO après l'observation O-02
+
+![Règles de l'interface LABO après correction](LAB00-REGLES-LABO-apres-O02.png)
+
+La description de B1 indique désormais « B1 - Résolution DNS ». Les quatre règles du LABO portent leur numéro et sont dans l'ordre de la matrice des flux.
 
 ---
 
