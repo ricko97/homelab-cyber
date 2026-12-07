@@ -57,9 +57,12 @@ Three trust zones separated by an OPNsense firewall, default deny. Details and d
 
 ## Highlights
 
-**Lab 00: two gaps found by testing my own configuration**
+**Lab 00: three gaps found by testing my own configuration and reviewing my evidence**
 - A firewall policy that was **silently overridden** by default allow rules left active above it. I caught it because a test that should have failed succeeded, and confirmed it using the reply's TTL.
 - A legitimate block fixed with a **narrow exception** instead of broadening an existing rule, which would have let a compromised server map the internal network.
+- An NTP rule set to TCP instead of UDP, caught while reviewing my screenshots: the server was not syncing its clock, which would have skewed log timestamps.
+
+→ [Evidence: 10 annotated screenshots](preuves/lab-00/README.md) (in French)
 
 → [Findings and fixes](docs/lab-00/constats-et-corrections.md) (in French)
 

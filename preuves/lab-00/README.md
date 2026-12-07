@@ -11,8 +11,9 @@ Captures prises le **7 décembre 2026**. Elles montrent que la politique de filt
 | 5 | [Journal du pare-feu : blocages par S2](#5-journal-du-pare-feu--blocages-par-s2-t6) | T6 | ✅ |
 | 6 | [Interfaces d'OPNsense](#6-interfaces-dopnsense) | Configuration | ✅ |
 | 7 | [Règles de l'interface LAN](#7-règles-de-linterface-lan) | Configuration | ✅ (une remarque) |
-| 8 | [Règles de l'interface SERVEURS](#8-règles-de-linterface-serveurs) | Configuration | ⚠️ constat C-03 |
+| 8 | [Règles de l'interface SERVEURS](#8-règles-de-linterface-serveurs) | Configuration | ✅ constat C-03 corrigé depuis |
 | 9 | [Règles de l'interface LABO](#9-règles-de-linterface-labo) | Configuration | ✅ (une remarque) |
+| 10 | [Synchronisation de l'heure du serveur](#10-synchronisation-de-lheure-du-serveur-t7) | T7, correction de C-03 | ✅ |
 
 ---
 
@@ -51,7 +52,7 @@ Le test le plus important du lab, refait juste avant la capture du journal (preu
 
 *Firewall > Log Files > Live View*. Les deux lignes rouges montrent les paquets ICMP de **10.10.20.10 vers 10.10.10.5**, entrés par l'interface SERVEURS et **bloqués par la règle « S2 - SERVEURS vers RESEAUX_INTERNES »**. Ce sont les deux paquets du test T4 (preuve 4). Les autres lignes sont du trafic normal : les connexions de l'interface web (*anti-lockout rule*) et la synchronisation de l'heure du pare-feu lui-même (WAN, direction `out`).
 
-> L'heure du journal (04 h 03, heure de l'Est) et celle du serveur (UTC) diffèrent de 5 heures : les deux machines n'ont pas le même fuseau horaire. Voir l'observation O-01 dans [constats et corrections](../../docs/lab-00/constats-et-corrections.md).
+> Au moment de ces captures, l'heure du journal (04 h 03, heure de l'Est) et celle du serveur (UTC) différaient de 5 heures : les deux machines n'avaient pas le même fuseau horaire. Le serveur a depuis été réglé à l'heure de l'Est (observation O-01, [preuve 10](#10-synchronisation-de-lheure-du-serveur-t7)).
 
 ## 6. Interfaces d'OPNsense
 
@@ -73,13 +74,21 @@ L1 à L5, avec L2b, **dans l'ordre de la matrice des flux** : les autorisations 
 
 S1, S1b, S2 (blocage), S3 (`PORTS_WEB`), S4 et S5, dans l'ordre.
 
-**⚠️ Constat C-03 :** la règle **S4** (synchronisation de l'heure) utilise le protocole **TCP**, alors que NTP fonctionne en **UDP** (port 123). Voir [constats et corrections](../../docs/lab-00/constats-et-corrections.md).
+**Constat C-03 :** sur cette capture, la règle **S4** (synchronisation de l'heure) utilise le protocole **TCP**, alors que NTP fonctionne en **UDP** (port 123). Elle a été corrigée depuis : voir la [preuve 10](#10-synchronisation-de-lheure-du-serveur-t7) et [constats et corrections](../../docs/lab-00/constats-et-corrections.md).
 
 ## 9. Règles de l'interface LABO
 
 ![Règles de l'interface LABO](LAB00-REGLES-LABO.png)
 
 B1, B1b, B2 (blocage) et B3, dans l'ordre. **Remarque :** la description de B1 indique « DDNS » au lieu de « DNS » (observation O-02).
+
+## 10. Synchronisation de l'heure du serveur (T7)
+
+![timedatectl sur srv-services](LAB00-T7-synchronisation-heure.png)
+
+Après correction de la règle **S4** (NTP en UDP) :
+- **`System clock synchronized: yes`** et **`NTP service: active`** : l'horloge du serveur est recalée sur un serveur de temps par Internet. Le constat **C-03** est corrigé.
+- **`Time zone: America/Toronto (EST, -0500)`** : le serveur est désormais à l'heure de l'Est, comme le pare-feu (observation **O-01**). L'heure universelle reste visible (`Universal time`), et l'horloge matérielle reste en UTC (`RTC in local TZ: no`), ce qui est la configuration recommandée.
 
 ---
 

@@ -15,7 +15,7 @@ Nordel Conseil inc. (entreprise fictive) est une PME québécoise de 45 employé
 - **Administration sécurisée** : SSH par **clé Ed25519 uniquement**, connexion root interdite, nombre d'essais limité ([configuration](../../configs/ssh/10-durcissement.conf)).
 - **Correctifs automatiques** : `unattended-upgrades` pour les mises à jour de sécurité d'Ubuntu.
 - **Docker** : installation depuis le dépôt officiel, service de test `traefik/whoami` publié sur le port 8080.
-- **Validation** : [7 tests](tests-de-validation.md), dont ceux qui doivent **échouer** (un serveur ne doit pas atteindre les postes).
+- **Validation** : [8 tests](tests-de-validation.md), dont ceux qui doivent **échouer** (un serveur ne doit pas atteindre les postes).
 - **Résilience** : instantanés des VM et export de la configuration d'OPNsense (conservé hors du dépôt, [voir pourquoi](../../configs/opnsense/README.md)).
 
 ## Difficultés rencontrées
@@ -31,7 +31,7 @@ Ces difficultés m'ont fait trouver et corriger **deux écarts réels** dans ma 
 1. **C-01** : les règles par défaut d'OPNsense, restées actives au-dessus de ma politique, l'annulaient. Je l'ai découvert parce qu'un test censé échouer réussissait, et je l'ai confirmé grâce au TTL de la réponse.
 2. **C-02** : le ping de la passerelle était bloqué, parce que l'adresse du pare-feu fait partie de `RESEAUX_INTERNES`. J'ai écarté la solution facile (remonter la règle ICMP, qui aurait ouvert le ping vers toutes les zones) au profit d'une exception précise.
 
-En relisant mes captures d'écran pour constituer le [dossier de preuves](../../preuves/lab-00/README.md), j'ai relevé un troisième écart, **C-03** (ouvert) : la règle S4 autorise NTP en TCP au lieu d'UDP.
+En relisant mes captures d'écran pour constituer le [dossier de preuves](../../preuves/lab-00/README.md), j'ai relevé un troisième écart, **C-03** : la règle S4 autorisait NTP en TCP au lieu d'UDP, ce qui empêchait le serveur de synchroniser son heure. Corrigé et vérifié (test T7).
 
 ## Lien avec les cadres
 
@@ -76,5 +76,5 @@ Je refuse la demande telle quelle, mais je propose un processus : une demande é
 | Schéma d'architecture réseau (draw.io, PDF et PNG) | [`schemas/`](../../schemas/) |
 | Inventaire des actifs | `Inventaire-des-actifs.xlsx` (hors du dépôt) et [architecture](../architecture.md) |
 | Matrice des flux | [`matrice-des-flux.md`](matrice-des-flux.md) et `Matrice-des-flux.xlsx` |
-| Dossier de preuves (9 captures commentées) | [`preuves/lab-00/`](../../preuves/lab-00/README.md) |
+| Dossier de preuves (10 captures commentées) | [`preuves/lab-00/`](../../preuves/lab-00/README.md) |
 | Ce compte rendu | Ce fichier |
