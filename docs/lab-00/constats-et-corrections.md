@@ -1,6 +1,6 @@
 # Constats et corrections
 
-Deux écarts ont été trouvés **en testant** la configuration. Ils sont documentés comme dans un registre d'audit : constat, cause, correction, vérification.
+Les écarts ont été trouvés **en testant** la configuration (C-01, C-02) puis **en relisant les preuves** (C-03 et les observations). Ils sont documentés comme dans un registre d'audit : constat, cause, correction, vérification.
 
 ## C-01 : la politique de filtrage du LAN n'était pas appliquée
 
@@ -24,3 +24,23 @@ Deux écarts ont été trouvés **en testant** la configuration. Ils sont docume
 | Correction retenue | Ajout d'une exception **précise**, placée avant le blocage : S1b (source SERVEURS net, destination SERVEURS address, ICMP *echo request* seulement). Même principe pour le LAN (L2b) et le LABO (B1b). |
 | Vérification | Le ping de la passerelle répond (TTL 64) ; T4 et T5 restent bloqués. |
 | Leçon | Quand un blocage gêne un besoin légitime, on n'élargit pas une règle existante : on ajoute une exception précise, juste avant le blocage. C'est le **moindre privilège** en pratique. |
+
+## C-03 : la règle S4 (NTP) utilise le mauvais protocole
+
+**Statut : ouvert**
+
+| Élément | Détail |
+|---|---|
+| Constat | La capture des règles SERVEURS ([preuve 8](../../preuves/lab-00/README.md#8-règles-de-linterface-serveurs)) montre que **S4** autorise le protocole **TCP** sur le port `ntp` (123). Or NTP fonctionne en **UDP**. |
+| Comment il a été trouvé | En relisant les captures d'écran préparées comme preuves, et non par un test : aucun test T0 à T6 ne vérifiait la synchronisation de l'heure. |
+| Impact | Les serveurs ne peuvent probablement pas synchroniser leur heure par Internet (le trafic UDP 123 tombe dans le refus par défaut, qui n'est pas journalisé). Une horloge qui dérive fausse l'horodatage des journaux : c'est un problème pour le SIEM (Lab 10) et pour l'investigation numérique (Lab 15). |
+| Correction prévue | Modifier S4 : **Protocol : UDP**, port de destination `ntp` (123). |
+| Vérification prévue | Sur srv-services, `timedatectl` doit afficher `System clock synchronized: yes`, et `timedatectl timesync-status` le serveur NTP utilisé. Ajouter le test **T7** « Synchronisation de l'heure » à la liste. |
+| Leçon | Relire ses propres preuves fait partie de la vérification. Et chaque règle de la matrice mérite un test, y compris celles qui paraissent secondaires. |
+
+## Observations mineures
+
+| ID | Observation | Recommandation |
+|---|---|---|
+| O-01 | Le serveur est réglé en **UTC** et le pare-feu à l'**heure de l'Est** : leurs journaux diffèrent de 5 heures ([preuve 5](../../preuves/lab-00/README.md#5-journal-du-pare-feu--blocages-par-s2-t6)). | Choisir une convention et la documenter. En général, on garde les serveurs en UTC et on convertit à l'affichage dans le SIEM. À noter avant le Lab 10. |
+| O-02 | Deux descriptions de règles s'écartent de la matrice : la règle de blocage du LAN ne porte pas son numéro **L4**, et B1 indique « DDNS » au lieu de « DNS ». | Renommer en « L4 - LAN vers RESEAUX_INTERNES » et « B1 - Résolution DNS ». La numérotation permet de relier chaque règle à sa justification (traçabilité). |

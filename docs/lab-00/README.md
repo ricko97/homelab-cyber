@@ -31,6 +31,8 @@ Ces difficultés m'ont fait trouver et corriger **deux écarts réels** dans ma 
 1. **C-01** : les règles par défaut d'OPNsense, restées actives au-dessus de ma politique, l'annulaient. Je l'ai découvert parce qu'un test censé échouer réussissait, et je l'ai confirmé grâce au TTL de la réponse.
 2. **C-02** : le ping de la passerelle était bloqué, parce que l'adresse du pare-feu fait partie de `RESEAUX_INTERNES`. J'ai écarté la solution facile (remonter la règle ICMP, qui aurait ouvert le ping vers toutes les zones) au profit d'une exception précise.
 
+En relisant mes captures d'écran pour constituer le [dossier de preuves](../../preuves/lab-00/README.md), j'ai relevé un troisième écart, **C-03** (ouvert) : la règle S4 autorise NTP en TCP au lieu d'UDP.
+
 ## Lien avec les cadres
 
 | Référentiel | Exigence | Mise en œuvre et preuve |
@@ -74,5 +76,5 @@ Je refuse la demande telle quelle, mais je propose un processus : une demande é
 | Schéma d'architecture réseau (draw.io, PDF et PNG) | [`schemas/`](../../schemas/) |
 | Inventaire des actifs | `Inventaire-des-actifs.xlsx` (hors du dépôt) et [architecture](../architecture.md) |
 | Matrice des flux | [`matrice-des-flux.md`](matrice-des-flux.md) et `Matrice-des-flux.xlsx` |
-| Dossier de preuves | [`preuves/lab-00/`](../../preuves/lab-00/) |
+| Dossier de preuves (9 captures commentées) | [`preuves/lab-00/`](../../preuves/lab-00/README.md) |
 | Ce compte rendu | Ce fichier |
