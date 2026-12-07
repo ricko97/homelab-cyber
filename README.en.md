@@ -87,6 +87,33 @@ homelab-cyber/
 - **Fictional data** only.
 - **Screenshots reviewed** before publishing.
 
+## Tools
+
+**Already used (Lab 00):** VMware Workstation Pro · OPNsense · Ubuntu Server 24.04 LTS · Docker and Docker Compose · OpenSSH · draw.io
+
+**Planned for the upcoming labs:**
+
+| Area | Tools | Labs |
+|---|---|---|
+| Lab platforms | Windows Server 2022 · Windows 11 · Kali Linux · PostgreSQL · KeePassXC | 04 to 24 |
+| Risk management and governance | NIST SP 800-30 · ISO/IEC 27005 · CISO Assistant | 02, 20 |
+| SSO, MFA and RBAC | Keycloak · oauth2-proxy · Grafana | 03 |
+| Active Directory | PowerShell · PingCastle · BloodHound CE | 04 |
+| Identity governance (IGA) | midPoint | 05 |
+| Privileged access and secrets (PAM) | Teleport · OpenBao | 06 |
+| Cryptography and PKI | OpenSSL · Nginx | 07 |
+| Hardening and technical compliance | Lynis · Ubuntu Security Guide (USG) · OpenSCAP · HardeningKitty · Ansible | 09 |
+| Logging and SIEM | Wazuh · Sysmon | 10, 23 |
+| Vulnerability management | Greenbone (OpenVAS) · Trivy · EPSS · CISA KEV catalog | 11, 13, 19 |
+| Network security and intrusion detection | Suricata · Zeek · Wireshark · tcpdump · Nmap | 12 |
+| Application security and DevSecOps | OWASP Juice Shop · OWASP ZAP · Semgrep · Gitleaks · GitHub Actions | 13 |
+| Incident response | DFIR-IRIS | 14 |
+| Digital forensics | Volatility 3 · Hayabusa · Chainsaw · Velociraptor · ExifTool | 15 |
+| Backup and recovery | restic · rest-server | 17 |
+| Cloud and containers | kind (Kubernetes) · kubectl · kube-bench · Falco | 19 |
+| Phishing simulation | GoPhish · Mailpit | 22 |
+| Adversary emulation and detection engineering | Atomic Red Team · Sigma rules · MITRE ATT&CK Navigator | 23 |
+
 ## Author
 
 **Rick Lionel ONANA** · Master's student in Cybersecurity (Quebec, Canada) · Focus: IAM, governance and compliance

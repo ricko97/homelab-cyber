@@ -91,7 +91,30 @@ homelab-cyber/
 
 ## Outils
 
-VMware Workstation Pro · OPNsense · Ubuntu Server 24.04 LTS · Docker · OpenSSH · draw.io · et, dans les labs à venir : Keycloak, midPoint, Teleport, OpenBao, Wazuh, Greenbone, Suricata, Zeek, DFIR-IRIS, Velociraptor, restic, Trivy, Falco, CISO Assistant.
+**Déjà utilisés (Lab 00) :** VMware Workstation Pro · OPNsense · Ubuntu Server 24.04 LTS · Docker et Docker Compose · OpenSSH · draw.io
+
+**Prévus dans les prochains labs :**
+
+| Domaine | Outils | Labs |
+|---|---|---|
+| Plateformes du laboratoire | Windows Server 2022 · Windows 11 · Kali Linux · PostgreSQL · KeePassXC | 04 à 24 |
+| Gestion des risques et gouvernance | NIST SP 800-30 · ISO/IEC 27005 · CISO Assistant | 02, 20 |
+| SSO, MFA et RBAC | Keycloak · oauth2-proxy · Grafana | 03 |
+| Active Directory | PowerShell · PingCastle · BloodHound CE | 04 |
+| Gouvernance des identités (IGA) | midPoint | 05 |
+| Accès privilégiés et secrets (PAM) | Teleport · OpenBao | 06 |
+| Cryptographie et PKI | OpenSSL · Nginx | 07 |
+| Durcissement et conformité technique | Lynis · Ubuntu Security Guide (USG) · OpenSCAP · HardeningKitty · Ansible | 09 |
+| Journalisation et SIEM | Wazuh · Sysmon | 10, 23 |
+| Gestion des vulnérabilités | Greenbone (OpenVAS) · Trivy · EPSS · catalogue KEV de la CISA | 11, 13, 19 |
+| Sécurité réseau et détection d'intrusion | Suricata · Zeek · Wireshark · tcpdump · Nmap | 12 |
+| Sécurité applicative et DevSecOps | OWASP Juice Shop · OWASP ZAP · Semgrep · Gitleaks · GitHub Actions | 13 |
+| Réponse aux incidents | DFIR-IRIS | 14 |
+| Investigation numérique | Volatility 3 · Hayabusa · Chainsaw · Velociraptor · ExifTool | 15 |
+| Sauvegarde et reprise | restic · rest-server | 17 |
+| Infonuagique et conteneurs | kind (Kubernetes) · kubectl · kube-bench · Falco | 19 |
+| Hameçonnage simulé | GoPhish · Mailpit | 22 |
+| Émulation d'adversaire et ingénierie de détection | Atomic Red Team · règles Sigma · MITRE ATT&CK Navigator | 23 |
 
 ## Auteur
 
