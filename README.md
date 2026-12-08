@@ -17,6 +17,8 @@ Laboratoire personnel construit pendant ma maîtrise en cybersécurité. Ma form
 
 Trois zones de confiance séparées par un pare-feu OPNsense, en refus par défaut. Détails et schéma : [`docs/architecture.md`](docs/architecture.md).
 
+![Architecture du laboratoire : trois zones derrière le pare-feu OPNsense](schemas/lab00-architecture.png)
+
 | Zone | Réseau | Contenu |
 |---|---|---|
 | LAN | 10.10.10.0/24 | Postes des employés, poste d'administration |

@@ -2,6 +2,12 @@
 
 ## Vue d'ensemble
 
+![Architecture du laboratoire : trois zones derrière le pare-feu OPNsense](../schemas/lab00-architecture.png)
+
+Source modifiable : [`lab00-architecture.drawio`](../schemas/lab00-architecture.drawio) (à ouvrir dans [draw.io](https://app.diagrams.net)) · version [PDF](../schemas/lab00-architecture.pdf).
+
+### Version texte (Mermaid)
+
 ```mermaid
 flowchart TB
     INTERNET((Internet))
@@ -52,4 +58,4 @@ Le poste hôte a 16 Go de RAM soudés : la règle d'or est **le socle (pare-feu 
 4. **Journalisation des blocages** : un blocage est un signal de sécurité (envoyé au SIEM Wazuh au Lab 10).
 5. **Administration contrôlée** : seul le poste ADMIN_TI administre les serveurs, en SSH par clé uniquement.
 
-> Le schéma draw.io (PDF et PNG) se trouve dans [`../schemas/`](../schemas/).
+> Le schéma draw.io, avec ses versions PNG et PDF, se trouve dans [`../schemas/`](../schemas/).

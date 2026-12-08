@@ -17,6 +17,8 @@ Personal lab built during my Master's in Cybersecurity. My program is generalist
 
 Three trust zones separated by an OPNsense firewall, default deny. Details and diagram: [`docs/architecture.md`](docs/architecture.md) (in French).
 
+![Lab architecture: three zones behind the OPNsense firewall](schemas/lab00-architecture.png)
+
 | Zone | Network | Contents |
 |---|---|---|
 | LAN | 10.10.10.0/24 | Employee workstations, admin workstation |
